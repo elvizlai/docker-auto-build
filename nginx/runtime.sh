@@ -29,7 +29,7 @@ apk add --no-cache --virtual .build-deps \
   gcc \
   libc-dev
 
-LUAJIT=v2.1-20261107
+LUAJIT=v2.1-20261117
 LUAROCKS=3.13.0
 
 mkdir -p /tmp/lib-src && cd /tmp/lib-src

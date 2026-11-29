@@ -1,6 +1,6 @@
 FROM alpine:3.24 AS builder
 
-ARG VERSION=1.30.6
+ARG VERSION=1.30.8
 
 COPY build-stable.sh /opt/build.sh
 

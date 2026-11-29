@@ -2,7 +2,7 @@ FROM alpine:3.24 AS builder
 
 COPY build-mainline.sh /opt/build.sh
 
-RUN sh /opt/build.sh 1.31.8
+RUN sh /opt/build.sh 1.31.10
 
 
 FROM alpine:3.24

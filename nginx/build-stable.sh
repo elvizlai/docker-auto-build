@@ -42,7 +42,7 @@ apk update && apk upgrade \
 
 
 OPENSSL=openssl-3.5.9
-LUAJIT=v2.1-20261107
+LUAJIT=v2.1-20261117
 
 mkdir -p /opt/lib-src && cd /opt/lib-src
 
@@ -59,13 +59,13 @@ cd luajit2.1
 make -j$(nproc) && make install && cd ..
 
 
-NGINXVER=${1:-1.30.6}
+NGINXVER=${1:-1.30.8}
 NGINXDIR=/opt/nginx-$NGINXVER
 
 NGINXNJS=1.0.2
 NGINXNDK=0.3.4
-NGINXLUA=0.10.32rc7
-NGINXSTREAMLUA=0.0.20rc3
+NGINXLUA=0.10.32rc8
+NGINXSTREAMLUA=0.0.20rc4
 
 mkdir -p $NGINXDIR/module && cd $NGINXDIR/module
 
@@ -114,7 +114,7 @@ git clone -b v1.0.4 --depth=1 --recursive --single-branch https://github.com/Spi
 
 git clone --depth 1 --quiet -b 3.4 https://github.com/leev/ngx_http_geoip2_module
 git clone --depth 1 --quiet -b v0.66 https://github.com/openresty/echo-nginx-module
-git clone --depth 1 --quiet -b v0.41 https://github.com/openresty/headers-more-nginx-module
+git clone --depth 1 --quiet -b v0.42 https://github.com/openresty/headers-more-nginx-module
 git clone --depth 1 --quiet -b v0.34 https://github.com/openresty/srcache-nginx-module
 git clone --depth 1 --quiet -b v0.6.0 https://github.com/aperezdc/ngx-fancyindex
 git clone --depth 1 --quiet -b v0.2.7 https://github.com/vozlt/nginx-module-vts
@@ -206,7 +206,7 @@ mkdir -p /var/cache/nginx/client_temp /var/log/nginx /etc/nginx/conf.d
 cd /usr/local/share/lua/5.1
 
 # https://github.com/openresty/lua-resty-core/tags
-LUA_RESTY_CORE=0.1.35rc2
+LUA_RESTY_CORE=0.1.35rc3
 curl -sSL https://github.com/openresty/lua-resty-core/archive/v$LUA_RESTY_CORE.tar.gz | tar zxf -
 cd lua-resty-core-$LUA_RESTY_CORE && make install LUA_LIB_DIR=/usr/local/share/lua/5.1 && cd ..
 rm -rf lua-resty-core-$LUA_RESTY_CORE
@@ -218,7 +218,7 @@ cd lua-resty-lrucache-$LUA_RESTY_LRUCACHE && make install LUA_LIB_DIR=/usr/local
 rm -rf lua-resty-lrucache-$LUA_RESTY_LRUCACHE
 
 # https://github.com/openresty/lua-resty-lock/tags
-LUA_RESTY_LOCK=0.09
+LUA_RESTY_LOCK=0.10
 curl -sSL https://github.com/openresty/lua-resty-lock/archive/v$LUA_RESTY_LOCK.tar.gz | tar zxf -
 \cp -rf lua-resty-lock-$LUA_RESTY_LOCK/lib/* .
 rm -rf lua-resty-lock-$LUA_RESTY_LOCK
@@ -273,7 +273,7 @@ curl -sSL https://github.com/ledgetech/lua-resty-http/archive/v$LUA_RESTY_HTTP.t
 rm -rf lua-resty-http-$LUA_RESTY_HTTP
 
 # https://github.com/fffonion/lua-resty-openssl/tags
-LUA_RESTY_OPENSSL=1.9.0
+LUA_RESTY_OPENSSL=1.10.0
 curl -sSL https://github.com/fffonion/lua-resty-openssl/archive/$LUA_RESTY_OPENSSL.tar.gz | tar zxf -
 \cp -rf lua-resty-openssl-$LUA_RESTY_OPENSSL/lib/* .
 rm -rf lua-resty-openssl-$LUA_RESTY_OPENSSL
@@ -285,7 +285,7 @@ curl -sSL https://github.com/fffonion/lua-resty-acme/archive/$LUA_RESTY_ACME.tar
 rm -rf lua-resty-acme-$LUA_RESTY_ACME
 
 # https://github.com/thibaultcha/lua-resty-mlcache/tags
-LUA_RESTY_MLCACHE=2.7.0
+LUA_RESTY_MLCACHE=2.8.0
 curl -sSL https://github.com/thibaultcha/lua-resty-mlcache/archive/$LUA_RESTY_MLCACHE.tar.gz | tar zxf -
 \cp -rf lua-resty-mlcache-$LUA_RESTY_MLCACHE/lib/* .
 rm -rf lua-resty-mlcache-$LUA_RESTY_MLCACHE
@@ -322,7 +322,7 @@ rm -rf lua-pack-$LUA_PACK
 
 ## kong.plugins.grpc-gateway https://github.com/Kong/kong
 mkdir -p kong/plugins kong/tools
-KONG=3.9.4
+KONG=3.9.5
 curl -sSL https://github.com/Kong/kong/archive/$KONG.tar.gz | tar zxf -
 \cp -rf kong-$KONG/kong/plugins/grpc-gateway kong/plugins/
 \cp -rf kong-$KONG/kong/tools/grpc.lua kong/tools/
