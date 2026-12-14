@@ -1,5 +1,5 @@
 ```
-docker run --platform linux/amd64 -it alpine:3.24 sh
+docker run --platform linux/amd64 -it alpine:3.25 sh
 
 #!/usr/bin/env sh
 
@@ -44,7 +44,7 @@ apk update && apk upgrade \
   && apk add --no-cache --virtual .gettext gettext
 
 
-OPENSSL=openssl-3.5.9
+OPENSSL=openssl-3.5.10
 LUAJIT=v2.1-20261117
 
 mkdir -p /opt/lib-src && cd /opt/lib-src
@@ -62,10 +62,10 @@ cd luajit2.1
 make -j$(nproc) && make install && cd ..
 
 
-NGINXVER=${1:-1.30.8}
+NGINXVER=${1:-1.30.9}
 NGINXDIR=/opt/nginx-$NGINXVER
 
-NGINXNJS=1.0.2
+NGINXNJS=1.0.3
 NGINXNDK=0.3.4
 NGINXLUA=0.10.32rc8
 NGINXSTREAMLUA=0.0.20rc4
@@ -116,7 +116,7 @@ git clone -b v1.0.4 --depth=1 --recursive --single-branch https://github.com/Spi
 # waf
 
 git clone --depth 1 --quiet -b 3.4 https://github.com/leev/ngx_http_geoip2_module
-git clone --depth 1 --quiet -b v0.65 https://github.com/openresty/echo-nginx-module
+git clone --depth 1 --quiet -b v0.66 https://github.com/openresty/echo-nginx-module
 git clone --depth 1 --quiet -b v0.42 https://github.com/openresty/headers-more-nginx-module
 git clone --depth 1 --quiet -b v0.34 https://github.com/openresty/srcache-nginx-module
 git clone --depth 1 --quiet -b v0.6.0 https://github.com/aperezdc/ngx-fancyindex
@@ -275,7 +275,7 @@ curl -sSL https://github.com/ledgetech/lua-resty-http/archive/v$LUA_RESTY_HTTP.t
 rm -rf lua-resty-http-$LUA_RESTY_HTTP
 
 # https://github.com/fffonion/lua-resty-openssl/tags
-LUA_RESTY_OPENSSL=1.10.0
+LUA_RESTY_OPENSSL=1.10.1
 curl -sSL https://github.com/fffonion/lua-resty-openssl/archive/$LUA_RESTY_OPENSSL.tar.gz | tar zxf -
 \cp -rf lua-resty-openssl-$LUA_RESTY_OPENSSL/lib/* .
 rm -rf lua-resty-openssl-$LUA_RESTY_OPENSSL
@@ -330,9 +330,9 @@ curl -sSL https://github.com/Kong/kong/archive/$KONG.tar.gz | tar zxf -
 \cp -rf kong-$KONG/kong/tools/grpc.lua kong/tools/
 rm -rf kong-$KONG
 
-# https://pyyaml.org
-LIB_YAML=0.2.5
-curl -sSL https://pyyaml.org/download/libyaml/yaml-$LIB_YAML.tar.gz | tar zxf -
+# https://github.com/yaml/libyaml/releases
+LIB_YAML=0.2.7
+curl -sSL https://github.com/yaml/libyaml/releases/download/$LIB_YAML/yaml-$LIB_YAML.tar.gz | tar zxf -
 cd yaml-$LIB_YAML && ./configure && make && make install && cd ..
 rm -rf yaml-$LIB_YAML
 

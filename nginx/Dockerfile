@@ -1,13 +1,13 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
-ARG VERSION=1.30.8
+ARG VERSION=1.30.9
 
 COPY build-stable.sh /opt/build.sh
 
 RUN sh /opt/build.sh $VERSION
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY runtime.sh /opt/runtime.sh
 RUN sh /opt/runtime.sh

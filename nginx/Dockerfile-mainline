@@ -1,11 +1,11 @@
-FROM alpine:3.24 AS builder
+FROM alpine:3.25 AS builder
 
 COPY build-mainline.sh /opt/build.sh
 
-RUN sh /opt/build.sh 1.31.10
+RUN sh /opt/build.sh 1.31.11
 
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 COPY runtime.sh /opt/runtime.sh
 RUN sh /opt/runtime.sh
