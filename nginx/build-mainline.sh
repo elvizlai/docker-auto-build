@@ -102,14 +102,14 @@ mkdir -p $NGINXDIR/module/dynamic
 cd $NGINXDIR/module/dynamic
 
 # waf
-git clone -b v3.0.18 --recursive --single-branch https://github.com/SpiderLabs/ModSecurity
+git clone -b v3.0.19 --recursive --single-branch https://github.com/SpiderLabs/ModSecurity
 cd ModSecurity
 ./build.sh && ./configure --prefix=/usr/local --enable-examples=no
 make -j$(nproc) && make install
 cd ..
 
 # https://github.com/SpiderLabs/ModSecurity-nginx/tags
-git clone -b v1.0.5 --depth=1 --recursive --single-branch https://github.com/SpiderLabs/ModSecurity-nginx
+git clone -b v1.0.6 --depth=1 --recursive --single-branch https://github.com/SpiderLabs/ModSecurity-nginx
 # waf
 
 git clone --depth 1 --quiet -b 3.4 https://github.com/leev/ngx_http_geoip2_module
