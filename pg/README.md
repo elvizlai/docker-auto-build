@@ -11,7 +11,7 @@ docker run -d \
     -v /data/pg:/var/lib/postgresql/data \
     -e POSTGRES_HOST_AUTH_METHOD=trust \
     -p 5432:5432 \
-    sdrzlyz/pg:18
+    sdrzlyz/pg:19
 ```
 
 ### 扩展自动更新
@@ -46,7 +46,6 @@ CREATE EXTENSION timescaledb_toolkit;
 CREATE EXTENSION pg_duckdb;
 CREATE EXTENSION pg_mooncake;
 CREATE EXTENSION supabase_vault;
-CREATE EXTENSION age;
 CREATE EXTENSION anon;
 CREATE EXTENSION vector;
 CREATE EXTENSION vchord;
@@ -62,7 +61,6 @@ CREATE EXTENSION zombodb; -- PG 15
 
 -- 以下扩展需先加入 shared_preload_libraries 后重启
 CREATE EXTENSION pglogical;
-CREATE EXTENSION pgautofailover CASCADE;
 CREATE EXTENSION pg_search;
 CREATE EXTENSION pgaudit;
 
@@ -74,7 +72,7 @@ CREATE EXTENSION pgaudit;
 
 ### 原地升级（`pg_upgrade --link`）
 
-适用于同 Debian 底包（如 16/17/18）之间的大库升级。脚本会临时拼一个包含新旧两个版本二进制的镜像，跑完即删；旧数据目录会保留为 `*-bak`。
+适用于同 Debian 底包（如 16/17/18/19）之间的大库升级。脚本会临时拼一个包含新旧两个版本二进制的镜像，跑完即删；旧数据目录会保留为 `*-bak`。
 
 ```bash
 OLD_VER=17

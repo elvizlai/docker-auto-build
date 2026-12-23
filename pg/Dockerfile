@@ -1,5 +1,5 @@
 ARG GO_VERSION=1.27.4
-ARG VERSION=18
+ARG VERSION=19
 FROM golang:${GO_VERSION}-alpine AS tools
 
 # https://github.com/timescale/timescaledb-docker/blob/main/Dockerfile
@@ -28,8 +28,8 @@ RUN printf 'APT::Install-Recommends "false";\nAPT::Install-Suggests "false";\n' 
     && echo "deb [signed-by=/etc/apt/keyrings/pigsty.gpg] https://repo.pigsty.cc/apt/pgsql/${VERSION_CODENAME} ${VERSION_CODENAME} main" >> /etc/apt/sources.list.d/pigsty.list \
     && curl -fsSL https://repo.pigsty.cc/pig | bash \
     && pig repo update \
-    && pig ext add -y citus postgis postgis_tiger_geocoder pglogical pgautofailover hll topn pgrouting timescaledb timescaledb_toolkit pg_duckdb pg_mooncake \
-        supabase_vault age pg_search vector pg_cron pg_ivm anon smlar vchord vchord_bm25 pgmq orafce http zhparser \
+    && pig ext add -y citus postgis postgis_tiger_geocoder pglogical hll topn pgrouting timescaledb timescaledb_toolkit pg_duckdb pg_mooncake \
+        supabase_vault pg_search vector pg_cron pg_ivm anon smlar vchord vchord_bm25 pgmq orafce http zhparser \
         pg_repack pgaudit pg_hint_plan wal2json decoder_raw \
     && apt-get autoremove -y --purge curl pig \
     && apt-get clean -y \
@@ -41,7 +41,7 @@ RUN printf 'APT::Install-Recommends "false";\nAPT::Install-Suggests "false";\n' 
         /var/log/*.log
 
 # multi: using comma as spliter, example: shared_preload_libraries='citus,timescaledb'
-# pgautofailover,pglogical
+# pglogical
 RUN echo "shared_preload_libraries='citus,pg_stat_statements,timescaledb'" >> /usr/share/postgresql/postgresql.conf.sample
 
 # select name,setting from pg_settings where name like 'pgaudit%';
