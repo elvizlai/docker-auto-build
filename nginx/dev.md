@@ -67,8 +67,8 @@ NGINXDIR=/opt/nginx-$NGINXVER
 
 NGINXNJS=1.0.3
 NGINXNDK=0.3.4
-NGINXLUA=0.10.32rc8
-NGINXSTREAMLUA=0.0.20rc4
+NGINXLUA=0.10.32rc9
+NGINXSTREAMLUA=0.0.20rc5
 
 mkdir -p $NGINXDIR/module && cd $NGINXDIR/module
 
@@ -208,7 +208,7 @@ mkdir -p /var/cache/nginx/client_temp /var/log/nginx /etc/nginx/conf.d
 cd /usr/local/share/lua/5.1
 
 # https://github.com/openresty/lua-resty-core/tags
-LUA_RESTY_CORE=0.1.35rc3
+LUA_RESTY_CORE=0.1.35rc4
 curl -sSL https://github.com/openresty/lua-resty-core/archive/v$LUA_RESTY_CORE.tar.gz | tar zxf -
 cd lua-resty-core-$LUA_RESTY_CORE && make install LUA_LIB_DIR=/usr/local/share/lua/5.1 && cd ..
 rm -rf lua-resty-core-$LUA_RESTY_CORE
@@ -299,7 +299,7 @@ curl -sSL https://github.com/bungle/lua-resty-template/archive/v$LUA_RESTY_TPL.t
 rm -rf lua-resty-template-$LUA_RESTY_TPL
 
 # https://github.com/leafo/pgmoon/tags
-LUA_PGMOON=1.18.0
+LUA_PGMOON=1.18.1
 curl -sSL https://github.com/leafo/pgmoon/archive/v$LUA_PGMOON.tar.gz | tar zxf -
 \cp -rf pgmoon-$LUA_PGMOON/pgmoon .
 rm -rf pgmoon-$LUA_PGMOON
