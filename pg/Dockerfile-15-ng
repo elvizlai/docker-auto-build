@@ -18,7 +18,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         && curl --proto "=https" --tlsv1.2 -sSf https://sh.rustup.rs | bash -s -- -y \
         && git clone -b v3000.2.8 https://github.com/zombodb/zombodb /tmp/zombodb \
         && cd /tmp/zombodb \
-        && cargo install -j$(nproc) cargo-pgrx --version 0.13.0 --locked \
+        && cargo install -j$(nproc) cargo-pgrx --version 0.13.1 --locked \
         && cargo pgrx init --pg${PG_MAJOR}=$(which pg_config) \
     ' \
     && git config --global --add safe.directory /tmp/zombodb \
